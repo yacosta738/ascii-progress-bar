@@ -57,7 +57,8 @@ jobs:
         with:
           app_id: ${{ secrets.VERSIONARY_BOT_ID }}
           private_key: ${{ secrets.VERSIONARY_BOT_KEY }}
-          repositories: '["yacosta738/ascii-progress-bar"]'
+          # GitHub installation token API expects repository names, not owner/name.
+          repositories: '["ascii-progress-bar"]'
           permissions: '{"contents":"write","issues":"write","pull_requests":"write"}'
 
       - name: Semantic Release
