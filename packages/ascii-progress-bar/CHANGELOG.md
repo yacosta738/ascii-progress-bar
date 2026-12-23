@@ -1,3 +1,10 @@
+## [1.8.5](https://github.com/yacosta738/ascii-progress-bar/compare/v1.8.4...v1.8.5) (2026-12-23)
+
+
+### Bug Fixes
+
+* **ci:** build package before release checks ([#130](https://github.com/yacosta738/ascii-progress-bar/issues/130)) ([1ffd9f1](https://github.com/yacosta738/ascii-progress-bar/commit/1ffd9f1aaedbb50ea338b66ada58fb921e95b8f3))
+
 ## [1.8.4](https://github.com/yacosta738/ascii-progress-bar/compare/v1.8.3...v1.8.4) (2026-10-30)
 
 
