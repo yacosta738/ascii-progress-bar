@@ -8,35 +8,37 @@ on:
   workflow_dispatch:
 
 permissions:
-  contents: write
-  issues: write
-  pull-requests: write
-  packages: write
-  actions: write     # Added for creating releases
+  contents: read
 
 jobs:
   release:
+    if: github.repository == 'yacosta738/ascii-progress-bar' && github.ref == 'refs/heads/main'
     runs-on: ubuntu-latest
+    environment: publish-npm
+    permissions:
+      contents: read
+      id-token: write
     steps:
-      - name: 'Generate token'
-        id: generate_token
-        uses: tibdex/github-app-token@v2
-        with:
-          app_id: ${{ secrets.VERSIONARY_BOT_ID }}
-          private_key: ${{ secrets.VERSIONARY_BOT_KEY }}
-
       - name: Checkout
-        uses: actions/checkout@v7
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
         with:
           fetch-depth: 0
-          token: ${{ steps.generate_token.outputs.token }}
+          persist-credentials: false
 
+      - name: Setup PNPM
+        uses: pnpm/action-setup@73e46992e05b19abd31f2f3c20e0e7370d762115 # v6
+        with:
+          run_install: false
+          cache: false
 
-      - name: Install Tools & Dependencies
-        uses: ./.github/actions/node
+      - name: Setup Node
+        uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7
+        with:
+          node-version: '26.15.1'
+          package-manager-cache: false
 
-      - name: Setup Biome
-        uses: biomejs/setup-biome@v2
+      - name: Install dependencies
+        run: pnpm install --frozen-lockfile
 
       - name: Build package
         working-directory: packages/ascii-progress-bar
@@ -49,14 +51,17 @@ jobs:
         working-directory: packages/ascii-progress-bar
         run: pnpm test
 
-      - name: Configure npm authentication
-        working-directory: packages/ascii-progress-bar
-        run: |
-          echo "//registry.npmjs.org/:_authToken=${{ secrets.NPM_TOKEN }}" > .npmrc
+      - name: Generate token
+        id: generate_token
+        uses: tibdex/github-app-token@3beb63f4bd073e61482598c45c71c1019b59b73a # v2
+        with:
+          app_id: ${{ secrets.VERSIONARY_BOT_ID }}
+          private_key: ${{ secrets.VERSIONARY_BOT_KEY }}
+          repositories: '["yacosta738/ascii-progress-bar"]'
+          permissions: '{"contents":"write","issues":"write","pull_requests":"write"}'
 
       - name: Semantic Release
         working-directory: packages/ascii-progress-bar
         env:
           GITHUB_TOKEN: ${{ steps.generate_token.outputs.token }}
-          NPM_TOKEN: ${{ secrets.NPM_TOKEN }}
-        run: npx semantic-release
+        run: pnpm exec semantic-release
