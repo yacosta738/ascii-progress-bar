@@ -1,0 +1,16 @@
+# ASCII Progress Bar
+
+> A lightweight TypeScript library and web component for generating customizable ASCII progress bars in console and web applications.
+
+## Documentation
+
+- [Overview](https://yacosta738.github.io/ascii-progress-bar/): Features, quick start, and basic usage.
+- [Installation](https://yacosta738.github.io/ascii-progress-bar/guides/installation/): Install the library and start using it.
+- [Examples overview](https://yacosta738.github.io/ascii-progress-bar/examples/all/): How to choose an example.
+- [Console example](https://yacosta738.github.io/ascii-progress-bar/examples/console/): Generate a progress bar in a console application.
+- [Web component example](https://yacosta738.github.io/ascii-progress-bar/examples/web-component/): Display a progress bar in a web page.
+- [Custom characters](https://yacosta738.github.io/ascii-progress-bar/examples/chars/): Customize the appearance and character patterns.
+
+## Optional
+
+- [Documentación en español](https://yacosta738.github.io/ascii-progress-bar/es/): Spanish-language documentation.
