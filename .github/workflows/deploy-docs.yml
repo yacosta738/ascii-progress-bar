@@ -23,6 +23,9 @@ jobs:
       - name: Setup Biome
         uses: biomejs/setup-biome@v2
 
+      - name: Build workspace packages
+        run: pnpm run build:packages
+
       - name: Run Check
         run: pnpm run check
 
