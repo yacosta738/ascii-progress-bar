@@ -20,16 +20,15 @@ jobs:
       - name: Setup Biome
         uses: biomejs/setup-biome@v2
 
+      - name: Build workspace packages
+        run: pnpm run build:packages
+
       - name: Run Check
         run: pnpm run check
 
       - name: Run tests
         working-directory: packages/ascii-progress-bar
         run: pnpm test
-
-      - name: Build package
-        working-directory: packages/ascii-progress-bar
-        run: pnpm build
 
       - name: Build docs
         run: pnpm build
